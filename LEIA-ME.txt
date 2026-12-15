@@ -1,0 +1,49 @@
+IDIOMAS QUEST - PROJETO ANDROID
+
+O arquivo www/index.html contém a versão Pronúncia Melhorada.
+O projeto usa Capacitor para empacotar o HTML como aplicativo Android.
+
+COMO GERAR O APK PELO GITHUB:
+1. Crie um repositório no GitHub.
+2. Envie todos os arquivos desta pasta para a branch main.
+3. Abra a aba Actions do repositório.
+4. Selecione "Gerar APK Android" e clique em Run workflow.
+5. Quando terminar, abra a execução e baixe o artefato Idiomas-Quest-APK.
+6. Dentro dele estará o app-debug.apk para instalar no Android.
+
+COMO TROCAR O ÍCONE DO APP:
+1. Abra a pasta resources deste projeto.
+2. Coloque sua logo quadrada em PNG com o nome icon.png.
+3. Envie a pasta resources junto com os arquivos para o GitHub.
+4. Execute novamente o workflow Gerar APK Android.
+5. O processo cria automaticamente os ícones Android a partir de resources/icon.png.
+
+A logo precisa estar em resources/icon.png. Se ela não estiver lá, o workflow avisa
+que usará o ícone padrão do projeto.
+
+OBSERVAÇÃO IMPORTANTE:
+O reconhecimento de fala atual usa a API Web Speech do navegador. Em Android WebView,
+essa API pode não estar disponível ou funcionar de forma inconsistente. Antes de publicar,
+é necessário testar no aparelho e, se necessário, integrar reconhecimento de fala nativo.
+
+Este é um APK de teste (debug), não uma versão assinada para publicação na Play Store.
+\n\nCORREÇÃO DE MICROFONE:\nO workflow agora declara android.permission.RECORD_AUDIO no AndroidManifest.xml.\nAo usar a gravação, o Android/WebView deverá solicitar a permissão, se suportado\npela versão do Android/Capacitor. É necessário testar no aparelho após gerar o APK.\n
+
+AUDITORIA TÉCNICA DE 12/12/2026
+- Corrigido o script do workflow: a permissão RECORD_AUDIO agora é inserida com quebra de linha real, e o XML do AndroidManifest é validado antes da compilação.
+- Adicionada validação de sintaxe do JavaScript inline antes de gerar o APK.
+- A logo continua em resources/icon.png.
+- IMPORTANTE: o app ainda não tem backend/API configurado. AUTH.remote está vazio (contas ficam locais), TR_API está vazio (tradução por endpoint não está conectada) e não existe a função api/translate.js neste pacote. Não é possível validar uma API real sem URL do servidor e configuração/segredos do serviço.
+- O Laboratório de Pronúncia grava áudio via getUserMedia/MediaRecorder. A pontuação automática depende de SpeechRecognition no WebView; quando essa API não existe, o áudio pode ser gravado, mas não é transcrito nem avaliado automaticamente.
+- A tela do mapa usa unidades concluídas (S.done), não o percentual de uma tarefa em andamento. Portanto, 41% dentro da tarefa e 0/54 planetas pode ser esperado até concluir a etapa exigida.
+- Verificações executadas localmente: sintaxe JavaScript aprovada (node --check); inspeção estática de configuração e recursos. A compilação Android, a permissão em aparelho físico e os endpoints remotos não foram testados neste ambiente.
+
+EXPANSÃO DE CONTEÚDO - 12/12/2026
+- Foram adicionadas mais 32 missões: 4 por idioma, distribuídas pelos quatro níveis.
+- Idiomas: inglês, espanhol, francês, italiano, alemão, português, japonês e coreano.
+- As missões incluem situações práticas, viagem, pedidos, hipóteses, conectores e discurso indireto.
+- As atividades antigas foram preservadas.
+
+
+EXPANSAO DE CONTEUDO (12/12/2026)
+O index.html agora inclui um complemento que completa dinamicamente cada idioma ate 248 licoes, sem remover as licoes originais. As missoes adicionais usam exemplos e vocabulario ja presentes no curso em exercicios de traducao. Este ZIP contem o projeto-fonte Android/Capacitor; nao e um APK compilado.
