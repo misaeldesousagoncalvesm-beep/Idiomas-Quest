@@ -34,6 +34,11 @@ jobs:
             npx cap add android
           fi
 
+      - name: Preparar logo para o gerador Android
+        run: |
+          test -f resources/icon.png
+          node -e "require('sharp')('resources/icon.png').resize(1024, 1024).png().toFile('resources/icon-1024.png').then(() => require('fs').renameSync('resources/icon-1024.png', 'resources/icon.png')).catch(error => { console.error(error); process.exit(1); })"
+
       - name: Gerar ícones da logo
         run: npx capacitor-assets generate --android --assetPath resources
 
